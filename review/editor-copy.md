@@ -2,7 +2,7 @@
 
 **Generated editor's reading copy, not a separate IETF publication.**
 
-Source SHA-256: `756333e08fafcce9072bf7f5e6c401e6f2003726878726745c320b9c096f9765`. Edit the [RFCXML](../draft-sergeev-audit-task-requirements.xml), not this file.
+Source SHA-256: `8c79974586eac1fe89e0ac992c4a6d04b9b6286f29a00f0847c56997b28feb41`. Edit the [RFCXML](../draft-sergeev-audit-task-requirements.xml), not this file.
 
 [Published -00](https://datatracker.ietf.org/doc/draft-sergeev-audit-task-requirements/00/) · [Contributing](../CONTRIBUTING.md)
 
@@ -372,7 +372,7 @@ Where an Audit Evaluation Result depends on coverage having been effective, the 
 
 In particular, a stronger conclusion that an event did not occur generally requires more than a missing record. It can depend on a defined event class and interval, an applicable production expectation, effective coverage, and grounds for believing relevant omissions or bypasses would have been detectable.
 
-For an Audit Task that depends on an Evidence Relation, identify the evidence and Observation Boundaries needed to establish that relation under the selected Evidence Requirement Set. Coverage of those dependencies does not follow from a declaration that covers only other record types. Where the production state of a needed item matters, distinguish supported production with current unavailability, supported non-production within an identified source, scope and interval, and an undetermined production state. The finding remains bounded by the Evaluation Basis, including consideration of applicable alternative sources.
+For an Audit Task that depends on an Evidence Relation, identify the evidence and Observation Boundaries needed to establish that relation under the selected Evidence Requirement Set. Coverage of those dependencies does not follow from a declaration that covers only other record types. Where a needed item is unavailable and its production state matters, distinguish supported production with current unavailability, supported non-production within an identified source, scope and interval, and an undetermined production state. The finding remains bounded by the Evaluation Basis, including consideration of applicable alternative sources.
 
 A later discovery of an original item can support a new evaluation. A newly produced retrospective assertion is a different item; it is assessed under its own source, applicability and assumptions, and does not by itself establish that the original item existed or was available at the earlier decision. Later evaluations retain the earlier result with its time and Evaluation Basis, even when new evidence changes the conclusion.
 
@@ -473,9 +473,9 @@ Consider three Audit Tasks.
 
 The same Audit Evidence Set can therefore be sufficient for one task and insufficient for another.
 
-For example, suppose observations at a recipient intake boundary establish that a document arrived through two paths whose attempt numbers are allocated independently. Separate counts by path and by attempt number can leave the path-to-attempt relation ambiguous. When attribution matters, an Evidence Requirement Set identifies the relevant handoff Observation Boundary and evidence sufficient to link the observed outcome to a path and an attempt identity unambiguous in its applicable allocation scope. The observed-arrival finding can remain supported while the attempt-specific Audit Task remains Unresolved. Applicable alternative Evidence Requirement Sets can establish the relation in another way. The example prescribes neither an identifier format nor a retry policy.
-
 A successful signature or chain verification of the invocation record does not change which question that record can answer.
+
+For example, suppose observations at a recipient intake boundary establish that a document arrived through two paths whose attempt numbers are allocated independently. Separate counts by path and by attempt number can leave the path-to-attempt relation ambiguous. When attribution matters, an Evidence Requirement Set identifies the relevant handoff Observation Boundary and evidence sufficient to link the observed outcome to a path and an attempt identity unambiguous in its applicable allocation scope. The observed-arrival finding can remain supported while the attempt-specific Audit Task remains Unresolved. Applicable alternative Evidence Requirement Sets can establish the relation in another way. The example prescribes neither an identifier format nor a retry policy.
 
 <a id="expected-evidence-across-administrative-domains"></a>
 
