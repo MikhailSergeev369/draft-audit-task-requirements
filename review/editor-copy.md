@@ -2,7 +2,7 @@
 
 **Generated editor's reading copy, not a separate IETF publication.**
 
-Source SHA-256: `895bf6162942d455538092003eae3572f1fb57e53e93ffc3db57d82abebd9406`. Edit the [RFCXML](../draft-sergeev-audit-task-requirements.xml), not this file.
+Source SHA-256: `756333e08fafcce9072bf7f5e6c401e6f2003726878726745c320b9c096f9765`. Edit the [RFCXML](../draft-sergeev-audit-task-requirements.xml), not this file.
 
 [Published -00](https://datatracker.ietf.org/doc/draft-sergeev-audit-task-requirements/00/) · [Contributing](../CONTRIBUTING.md)
 
@@ -372,6 +372,10 @@ Where an Audit Evaluation Result depends on coverage having been effective, the 
 
 In particular, a stronger conclusion that an event did not occur generally requires more than a missing record. It can depend on a defined event class and interval, an applicable production expectation, effective coverage, and grounds for believing relevant omissions or bypasses would have been detectable.
 
+For an Audit Task that depends on an Evidence Relation, identify the evidence and Observation Boundaries needed to establish that relation under the selected Evidence Requirement Set. Coverage of those dependencies does not follow from a declaration that covers only other record types. Where the production state of a needed item matters, distinguish supported production with current unavailability, supported non-production within an identified source, scope and interval, and an undetermined production state. The finding remains bounded by the Evaluation Basis, including consideration of applicable alternative sources.
+
+A later discovery of an original item can support a new evaluation. A newly produced retrospective assertion is a different item; it is assessed under its own source, applicability and assumptions, and does not by itself establish that the original item existed or was available at the earlier decision. Later evaluations retain the earlier result with its time and Evaluation Basis, even when new evidence changes the conclusion.
+
 This document defines no universal completeness or omission-control mechanism.
 
 <a id="verification-applicability-and-evaluation"></a>
@@ -468,6 +472,8 @@ Consider three Audit Tasks.
 **Did the refund take effect?** Invocation evidence is insufficient. One Evidence Requirement Set can require a provider-side outcome whose originating specification establishes the relevant effect semantics, together with evidence binding that outcome to the audited refund. Another can use independently obtained provider state that establishes the refund effect, together with Evidence Relations and stated assumptions sufficient to attribute that effect to the audited refund at the relevant time.
 
 The same Audit Evidence Set can therefore be sufficient for one task and insufficient for another.
+
+For example, suppose observations at a recipient intake boundary establish that a document arrived through two paths whose attempt numbers are allocated independently. Separate counts by path and by attempt number can leave the path-to-attempt relation ambiguous. When attribution matters, an Evidence Requirement Set identifies the relevant handoff Observation Boundary and evidence sufficient to link the observed outcome to a path and an attempt identity unambiguous in its applicable allocation scope. The observed-arrival finding can remain supported while the attempt-specific Audit Task remains Unresolved. Applicable alternative Evidence Requirement Sets can establish the relation in another way. The example prescribes neither an identifier format nor a retry policy.
 
 A successful signature or chain verification of the invocation record does not change which question that record can answer.
 
@@ -648,6 +654,8 @@ The RATS architecture defines roles and terminology for generating and appraisin
 A RATS Evidence artifact or Attestation Result can be an Audit Evidence Item in this document. This document does not redefine RATS Evidence or appraisal semantics.
 
 A successful attestation appraisal does not, by itself, extend the Observation Boundary to an application-level event that the supporting evidence neither observed nor bound.
+
+Where an Audit Task depends on attestation timing or channel binding, the Evaluation Basis distinguishes the creation and, where applicable, signing of the relevant Claims, conveyance of the Evidence, and the relation that the available evidence establishes. For a decision under review, it distinguishes what was available to the decision maker from what that decision actually used. Each material timing or use claim needs supporting evidence or an explicit assumption; receipt time alone does not establish creation or signing time. A later association does not, by itself, establish the original signing time or make that association available at the earlier decision. An unresolved required relation can leave the dependent Audit Task Unresolved while a separate finding remains supported. This document does not choose an attestation protocol or redefine its security properties.
 
 <a id="scitt"></a>
 
